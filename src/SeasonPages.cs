@@ -44,6 +44,14 @@ public partial class MainWindow
     private void RenderRewardWeek(RewardWeek week)
     {
         selectedWeek=week;
+        var now = DateTime.UtcNow;
+        bool goldenWeek = RewardCatalog.IsGoldenWeek(now);
+        SeasonEventTitle.Text = now >= RewardCatalog.FinaleUtc ? "Золотая неделя завершена" : goldenWeek ? "Золотая неделя · все пять недель снова в сундуках" : "Золотая неделя начинается 28 ноября";
+        SeasonEventDetail.Text = now >= RewardCatalog.FinaleUtc
+            ? "Отметки полученных наград сохранены."
+            : "До финала доступны сокровища всех капитанов. Шанс каждого золотого скина увеличен вдвое. За духа дают вдвое больше опыта и пыли.";
+        SeasonEventSchedule.Text = now >= RewardCatalog.FinaleUtc ? ""
+            : $"Golden Community Day · с {GameClock.Local(new DateTime(2026,12,5,14,0,0,DateTimeKind.Utc)):dd.MM HH:mm} войдите до технического перерыва ради золотого стиля Community ’Brella, Gold Streak и Hope’s Rucksack.\nФинальные Treasure Hours {GameClock.Local(RewardCatalog.FinalTreasureStartUtc):dd.MM HH:mm} — {GameClock.Local(RewardCatalog.FinalTreasureEndUtc):dd.MM HH:mm}.\nOut of Time · вход с {GameClock.Local(RewardCatalog.FinalTreasureEndUtc):dd.MM HH:mm}, начало {GameClock.Local(RewardCatalog.FinaleUtc):dd.MM HH:mm}. За участие дают один случайный неполученный золотой скин капитана. Время по системе.";
         foreach(var pair in weekButtons)
         {
             pair.Value.Background=pair.Key==week.Number?new SolidColorBrush(Color.FromRgb(65,20,27)):new SolidColorBrush(Color.FromRgb(24,24,28));
@@ -52,7 +60,9 @@ public partial class MainWindow
         WeekHeading.Text=$"Неделя {week.Number} — {week.Title}";WeekStatus.Text=week.Status(DateTime.UtcNow);
         WeekDates.Text=$"{GameClock.Local(week.StartUtc):dd.MM} — {GameClock.Local(week.EndUtc):dd.MM}";
         RewardOddsNote.Text=$"Шанс получить награду хотя бы раз за {store.Total:N0} учтённых сундуков";
-        RewardOddsNote.ToolTip="Шанс хотя бы одного выпадения за указанное число подходящих сундуков при обычных шансах сезона. Для недельных наград это условный расчёт: общий счётчик включает и другие недели. Шанс следующего сундука от прошлых открытий не растёт. Бонусные часы здесь не учтены.";
+        RewardOddsNote.ToolTip=goldenWeek
+            ? "Расчёт по обычным шансам Золотой недели, без бонусных часов. Общий счётчик включает сундуки до её начала, поэтому это условная оценка. Прошлые открытия не повышают шанс следующего сундука."
+            : "Шанс хотя бы одного выпадения за указанное число подходящих сундуков при обычных шансах сезона. Общий счётчик включает и другие недели. Прошлые открытия не повышают шанс следующего сундука. Бонусные часы здесь не учтены.";
         RewardOddsNote.Visibility=week.Items.Length>0?Visibility.Visible:Visibility.Collapsed;
         RewardCards.Children.Clear();UnknownRewardsPanel.Visibility=week.Items.Length==0?Visibility.Visible:Visibility.Collapsed;
         var items=week.Items.Length>0?week.Items.Append(RewardCatalog.Token):Enumerable.Empty<RewardItem>();

@@ -24,7 +24,9 @@ Chest Tracker считает сундуки в Fortnite и показывает,
 
 ### Отмечай то, что уже выпало
 
-В четвёртую неделю доступны Solid Gold Kasane Teto, Lamborghini Urus SE с декалью Golden Llama Crew, Solid Gold High Tide and Wavecutter, Wellerman и Oscar’s Wraps.
+Пятая неделя приносит Solid Gold Captain X, Mercedes-AMG G 63 с Golden Llama Crew - Sleek, Solid Gold Roasted Meat, I Follow Rivers (The Magician Remix) и Jones and the Straw Hats.
+
+Во время Золотой недели снова доступны награды всех пяти недель. В приложении есть расписание Golden Community Day, финальных Treasure Hours и Out of Time с временем по системе. Шанс каждого золотого скина вне бонусных часов составляет 1 из 781 250.
 
 Награды сезона собраны по неделям: скины, кирки, украшения, музыка, загрузочные экраны и доступ к Pirate Shop. У каждой награды есть изображение. Нажми на карточку, чтобы отметить полученное; повторное нажатие снимет отметку.
 

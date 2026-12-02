@@ -195,6 +195,13 @@
             <StackPanel><TextBlock Text="Сокровища сезона" FontSize="31" FontWeight="SemiBold"/><TextBlock Text="Treasure Hunters · награды из сундуков по неделям" Foreground="{StaticResource Muted}" Margin="0,8,0,0"/></StackPanel>
             <Button Grid.Column="1" Content="Актуальный список ↗" Click="OpenRewardSource" VerticalAlignment="Center"/>
           </Grid>
+          <Border Style="{StaticResource Panel}" Margin="0,0,0,20">
+            <StackPanel>
+              <TextBlock x:Name="SeasonEventTitle" FontSize="18" FontWeight="SemiBold"/>
+              <TextBlock x:Name="SeasonEventDetail" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+              <TextBlock x:Name="SeasonEventSchedule" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            </StackPanel>
+          </Border>
           <WrapPanel x:Name="WeekTabs" Margin="0,0,0,20"/>
           <Grid Margin="0,0,0,15"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
             <StackPanel><TextBlock x:Name="WeekHeading" FontSize="22" FontWeight="SemiBold"/><TextBlock x:Name="WeekDates" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,7,0,0"/></StackPanel>

@@ -5,9 +5,9 @@ namespace ChestTracker;
 public static class RewardOdds
 {
     public const string Source="https://fortnite.gg/treasure-hunt";
-    public static int Denominator(string kind)=>kind switch
+    public static int Denominator(string kind, DateTime? now = null)=>kind switch
     {
-        "Скин"=>1562500,"Автомобиль" or "Автомобиль и декаль"=>7813,
+        "Скин"=>RewardCatalog.IsGoldenWeek(now ?? DateTime.UtcNow) ? 781250 : 1562500,"Автомобиль" or "Автомобиль и декаль"=>7813,
         "Кирка" or "Украшение на спину"=>568,"Музыкальный трек"=>391,
         "Экран загрузки"=>272,"Жетоны доступа"=>137500,_=>0
     };
